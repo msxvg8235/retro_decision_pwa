@@ -1,0 +1,267 @@
+/* Retro 80er-Jahre Homecomputer-Design */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --bg-color: #D4C4A0;
+    --title-bg: #F5DEB3;
+    --title-color: #8B4513;
+    --text-color: #4A3728;
+    --subtitle-color: #654321;
+    --button-bg: #CD853F;
+    --button-hover: #DEB887;
+    --button-pressed: #A0522D;
+    --border-color: #8B4513;
+    --positive-bg: #1A3D1A;
+    --positive-text: #90EE90;
+    --negative-bg: #3D1A1A;
+    --negative-text: #FFB6C1;
+    --quote-bg-dark: #2C2416;
+    --quote-text: #D2691E;
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Verhindert Text-Selektion auf iOS beim Touch */
+    -webkit-user-select: none;
+    user-select: none;
+    /* Verhindert Zoom beim Doppel-Tap */
+    touch-action: manipulation;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px;
+}
+
+.title {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(18px, 5vw, 24px);
+    font-weight: bold;
+    text-align: center;
+    color: var(--title-color);
+    background-color: var(--title-bg);
+    padding: 15px 20px;
+    border: 3px solid var(--border-color);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(11px, 3vw, 14px);
+    text-align: center;
+    color: var(--subtitle-color);
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.result-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    min-height: 120px;
+    flex-wrap: wrap;
+}
+
+.image-wrapper {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    border: 3px solid var(--border-color);
+    background-color: var(--title-bg);
+    padding: 5px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-wrapper.visible {
+    display: flex;
+}
+
+.result-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.quote-label {
+    flex: 1;
+    min-width: 200px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(11px, 3vw, 14px);
+    font-weight: bold;
+    padding: 15px;
+    border: 3px solid var(--border-color);
+    border-radius: 5px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+}
+
+.quote-label.positive {
+    color: var(--positive-text);
+    background-color: var(--positive-bg);
+}
+
+.quote-label.negative {
+    color: var(--negative-text);
+    background-color: var(--negative-bg);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.decision-button {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(14px, 4vw, 18px);
+    font-weight: bold;
+    background-color: var(--button-bg);
+    color: #FFFFFF;
+    border: 4px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px 30px;
+    cursor: pointer;
+    min-height: 70px;
+    width: 100%;
+    transition: background-color 0.2s ease;
+    /* Touch-optimiert für iOS */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    /* Verhindert Text-Selektion */
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.decision-button:hover:not(:disabled) {
+    background-color: var(--button-hover);
+}
+
+.decision-button:active:not(:disabled) {
+    background-color: var(--button-pressed);
+    transform: scale(0.98);
+}
+
+.decision-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Blink-Animation */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.blinking {
+    animation: blink 150ms step-end;
+}
+
+/* Responsive Design für kleinere Bildschirme */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 15px;
+        gap: 15px;
+    }
+    
+    .result-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .image-wrapper {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .quote-label {
+        width: 100%;
+        min-width: unset;
+        font-size: 12px;
+        padding: 12px;
+    }
+    
+    .decision-button {
+        padding: 18px 25px;
+        min-height: 65px;
+    }
+}
+
+/* Landscape-Orientierung auf iPhone */
+@media (max-width: 896px) and (orientation: landscape) {
+    .container {
+        padding: 15px;
+        gap: 10px;
+    }
+    
+    .title {
+        font-size: 18px;
+        padding: 10px 15px;
+    }
+    
+    .subtitle {
+        font-size: 11px;
+    }
+    
+    .result-container {
+        flex-direction: row;
+        min-height: 100px;
+    }
+    
+    .image-wrapper {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .quote-label {
+        font-size: 11px;
+        padding: 10px;
+        min-height: 80px;
+    }
+    
+    .decision-button {
+        padding: 15px 20px;
+        min-height: 60px;
+        font-size: 14px;
+    }
+}
+
+/* Sicherstellen, dass die App auf iOS im Vollbildmodus läuft */
+@supports (-webkit-touch-callout: none) {
+    body {
+        /* iOS Safari spezifische Anpassungen */
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) 
+                 env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="🎮 RETRO DECISION MAKER - Ein nostalgischer 80er-Jahre Homecomputer-Entscheidungshelfer">
+    <meta name="theme-color" content="#D4C4A0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Retro Decision">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="top.jpg">
+    <title>🎮 RETRO DECISION MAKER v1.0</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">═══ DECISION COMPUTER ═══</h1>
+        <p class="subtitle">Ready for your query...</p>
+        
+        <div class="result-container">
+            <div class="image-wrapper">
+                <img id="result-image" src="" alt="Decision Result" class="result-image hidden">
+            </div>
+            <div id="quote-label" class="quote-label hidden"></div>
+        </div>
+        
+        <div class="button-container">
+            <button id="decision-button" class="decision-button" aria-label="Make Decision">
+                ⚡ MAKE DECISION ⚡
+            </button>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registered:', registration);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

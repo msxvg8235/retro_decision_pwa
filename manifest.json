@@ -1,0 +1,27 @@
+{
+  "name": "🎮 RETRO DECISION MAKER",
+  "short_name": "Retro Decision",
+  "description": "Ein nostalgischer 80er-Jahre Homecomputer-Entscheidungshelfer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#D4C4A0",
+  "theme_color": "#D4C4A0",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "top.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "flop.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["entertainment", "utilities"],
+  "prefer_related_applications": false
+}
