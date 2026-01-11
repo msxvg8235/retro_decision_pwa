@@ -2,12 +2,12 @@
   "name": "🎮 RETRO DECISION MAKER",
   "short_name": "Retro Decision",
   "description": "Ein nostalgischer 80er-Jahre Homecomputer-Entscheidungshelfer",
-  "start_url": "/",
+  "start_url": "/retro_decision_pwa/",
   "display": "standalone",
   "background_color": "#D4C4A0",
   "theme_color": "#D4C4A0",
   "orientation": "portrait-primary",
-  "scope": "/",
+  "scope": "/retro_decision_pwa/",
   "icons": [
     {
       "src": "top.jpg",
